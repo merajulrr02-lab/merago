@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b18">
+<title>MERAGO - Your World of Games</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#080b18;color:white}
+header{padding:20px 5%;display:flex;justify-content:space-between;align-items:center;background:#101529;position:sticky;top:0;z-index:5}
+.logo{font-size:27px;font-weight:900;color:#00e5ff;text-shadow:0 0 15px #00bfff}
+nav a{color:white;text-decoration:none;margin-left:15px;font-size:14px}
+.hero{text-align:center;padding:65px 15px 45px;background:radial-gradient(circle at 50% 0,#25205c,#080b18 70%)}
+.hero h1{font-size:42px;color:#00e5ff;margin-bottom:12px}
+.hero p{color:#b8c4dc;margin-bottom:25px}
+.search{width:90%;max-width:480px;padding:15px;border:1px solid #00d9ff;border-radius:12px;background:#141b30;color:white;font-size:16px;outline:none}
+.section{padding:30px 5%}
+.section h2{margin-bottom:20px;color:#00e5ff}
+.categories{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:25px}
+.categories button{padding:10px 17px;border:1px solid #33415f;border-radius:20px;background:#151d34;color:white}
+.categories button.active{background:#00c8ee;color:#07101c}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:16px}
+.game{background:#141b30;border:1px solid #283653;border-radius:14px;overflow:hidden}
+.cover{height:125px;background:linear-gradient(135deg,#31145e,#075c78);display:flex;align-items:center;justify-content:center;font-size:42px}
+.info{padding:13px}
+.info h3{font-size:16px;margin-bottom:7px}
+.info p{font-size:12px;color:#aab7d0;margin-bottom:12px}
+.btn{display:block;text-align:center;text-decoration:none;background:#00cfee;color:#07101c;padding:10px;border-radius:8px;font-weight:bold;font-size:13px}
+.empty{color:#aab7d0;padding:20px;display:none}
+footer{text-align:center;padding:30px;color:#8996b0;border-top:1px solid #25304b;margin-top:35px}
+@media(max-width:500px){nav a{margin-left:8px;font-size:12px}.hero h1{font-size:34px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">MERAGO</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#games">Games</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <h1>YOUR WORLD OF GAMES</h1>
+  <p>Discover, Download & Play Your Favourite Games For Free!</p>
+  <input class="search" id="search" placeholder="🔍 Search your favourite game..." oninput="filterGames()">
+</section>
+
+<section class="section" id="games">
+  <h2>🎮 Explore Games</h2>
+  <div class="categories">
+    <button class="active" onclick="category('All',this)">All Games</button>
+    <button onclick="category('Action',this)">Action</button>
+    <button onclick="category('Racing',this)">Racing</button>
+    <button onclick="category('Puzzle',this)">Puzzle</button>
+  </div>
+
+  <div class="games" id="gameList">
+    <article class="game" data-category="Action">
+      <div class="cover">🚀</div>
+      <div class="info">
+        <h3>Neon Runner</h3>
+        <p>Action • Android Game</p>
+        <a class="btn" href="#" onclick="alert('Add your Neon Runner APK link here!');return false;">DOWNLOAD</a>
+      </div>
+    </article>
+
+    <article class="game" data-category="Racing">
+      <div class="cover">🏎️</div>
+      <div class="info">
+        <h3>Coming Soon</h3>
+        <p>Racing • New Game</p>
+        <a class="btn" href="#games">COMING SOON</a>
+      </div>
+    </article>
+
+    <article class="game" data-category="Puzzle">
+      <div class="cover">🧩</div>
+      <div class="info">
+        <h3>Coming Soon</h3>
+        <p>Puzzle • New Game</p>
+        <a class="btn" href="#games">COMING SOON</a>
+      </div>
+    </article>
+  </div>
+  <p class="empty" id="empty">No games found.</p>
+</section>
+
+<section class="section" id="about">
+  <h2>About MERAGO</h2>
+  <p style="color:#b8c4dc;line-height:1.7">
+    Welcome to MERAGO! Discover exciting games, explore new adventures
+    and enjoy gaming. Our goal is to make gaming accessible to everyone.
+  </p>
+</section>
+
+<footer>
+  <div class="logo">MERAGO</div>
+  <p style="margin-top:10px">YOUR WORLD OF GAMES</p>
+  <p style="margin-top:15px">© 2026 MERAGO. All Rights Reserved.</p>
+</footer>
+
+<script>
+let selected='All';
+function filterGames(){
+ const q=document.getElementById('search').value.toLowerCase();
+ let count=0;
+ document.querySelectorAll('.game').forEach(g=>{
+  const match=g.innerText.toLowerCase().includes(q);
+  const cat=selected==='All'||g.dataset.category===selected;
+  g.style.display=match&&cat?'':'none';
+  if(match&&cat)count++;
+ });
+ document.getElementById('empty').style.display=count?'none':'block';
+}
+function category(c,btn){
+ selected=c;
+ document.querySelectorAll('.categories button').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');
+ filterGames();
+}
+</script>
+</body>
+</html>
